@@ -705,7 +705,7 @@ def aggregate_and_split_orders(
     """
 
     if len(orders) == 1:
-        return orders
+        return orders[0].split()  # FLXC fork: a single XML over 612 cards was never split
 
     def key(order: CardOrder) -> int:
         return hash((order.details.foil, order.details.stock))
